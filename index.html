@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMRS - Sistem Informasi Manajemen Rumah Sakit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-circle">
+                    <svg class="heartbeat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <h1 class="login-title">SIMRS</h1>
+                <p class="login-subtitle">Sistem Informasi Manajemen Rumah Sakit</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn-login">Masuk ke Sistem</button>
+            </form>
+
+            <div class="demo-credentials">
+                <p class="demo-title">Demo Credentials:</p>
+                <div class="credential-item">
+                    <span class="role-badge admin-badge">Admin</span>
+                    <span>admin / admin123</span>
+                </div>
+                <div class="credential-item">
+                    <span class="role-badge doctor-badge">Dokter</span>
+                    <span>dr.john / doc123</span>
+                </div>
+                <div class="credential-item">
+                    <span class="role-badge staff-badge">Rekam Medis</span>
+                    <span>rekammedis1 / rm123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="dashboard-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span class="logo-text">SIMRS</span>
+                </div>
+                <button id="toggleSidebar" class="btn-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="users" id="navUsers">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>Pengguna</span>
+                </button>
+                <button class="nav-item" data-page="patients">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                    </svg>
+                    <span>Pasien</span>
+                </button>
+                <button class="nav-item" data-page="records">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                    </svg>
+                    <span>Rekam Medis</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <p class="user-name">Administrator</p>
+                        <p class="user-role">Admin</p>
+                    </div>
+                </div>
+                <button id="btnLogout" class="btn-logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <header class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card stat-primary">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-value" id="totalPatients">0</p>
+                            <p class="stat-label">Total Pasien</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-secondary">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-value" id="totalRecords">0</p>
+                            <p class="stat-label">Rekam Medis</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-tertiary" id="usersStat">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-value" id="totalUsers">0</p>
+                            <p class="stat-label">Pengguna Sistem</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="welcome-card">
+                    <h2 class="welcome-title">Selamat Datang, <span id="welcomeName">User</span></h2>
+                    <p class="welcome-subtitle">Anda login sebagai <span id="welcomeRole" class="role-highlight">User</span></p>
+                    <div class="action-buttons" id="dashboardActions"></div>
+                </div>
+
+                <div class="recent-records">
+                    <h3 class="section-title">Rekam Medis Terbaru</h3>
+                    <div id="recentRecordsList" class="records-list"></div>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div id="usersPage" class="page">
+                <header class="page-header">
+                    <h1 class="page-title">Manajemen Pengguna</h1>
+                    <button class="btn btn-primary" onclick="openModal('user')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Tambah Pengguna
+                    </button>
+                </header>
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchUsers" placeholder="Cari pengguna...">
+                </div>
+                <div id="usersList" class="table-container"></div>
+            </div>
+
+            <!-- Patients Page -->
+            <div id="patientsPage" class="page">
+                <header class="page-header">
+                    <h1 class="page-title">Data Pasien</h1>
+                    <button class="btn btn-primary" onclick="openModal('patient')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Tambah Pasien
+                    </button>
+                </header>
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="searchPatients" placeholder="Cari pasien berdasarkan nama atau telepon...">
+                </div>
+                <div id="patientsList" class="cards-grid"></div>
+            </div>
+
+            <!-- Records Page -->
+            <div id="recordsPage" class="page">
+                <header class="page-header">
+                    <h1 class="page-title">Rekam Medis</h1>
+                    <button class="btn btn-primary" onclick="openModal('record')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Tambah Rekam Medis
+                    </button>
+                </header>
+                <div id="recordsList" class="records-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal Title</h2>
+                <button class="btn-close" onclick="closeModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
